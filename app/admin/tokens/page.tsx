@@ -15,7 +15,6 @@ type Token = {
   id: string;
   name: string;
   email: string;
-  value: string;
   isActive: boolean;
   expiresAt: string | null;
   createdAt: string;
@@ -29,6 +28,8 @@ export default function AdminTokensPage() {
   const [tokenEmail, setTokenEmail] = useState('');
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // The server stores only a hash, so a new token's value is shown just once
+  const [createdToken, setCreatedToken] = useState<{ name: string; value: string } | null>(null);
 
   const fetchTokens = useCallback(async () => {
     if (!isLoggedIn) return;
@@ -42,8 +43,6 @@ export default function AdminTokensPage() {
         setError(data?.error ?? 'Kan tokens niet laden.');
         return;
       }
-
-      console.log(response);
 
       const data = await response.json();
       setTokens(Array.isArray(data) ? data : (data.tokens ?? []));
@@ -69,6 +68,7 @@ export default function AdminTokensPage() {
 
     setMessage(null);
     setError(null);
+    setCreatedToken(null);
     const payload = {
       name: tokenName.trim(),
       email: tokenEmail.trim(),
@@ -88,6 +88,8 @@ export default function AdminTokensPage() {
         return;
       }
 
+      const created = await response.json();
+      setCreatedToken({ name: created.name, value: created.value });
       setMessage('Token aangemaakt.');
       setTokenExpiresAt('');
       setTokenName('');
@@ -126,6 +128,15 @@ export default function AdminTokensPage() {
 
         {error && <p className={styles.error}>{error}</p>}
         {message && <p className={styles.message}>{message}</p>}
+        {createdToken && (
+          <div className={styles.card}>
+            <h3>Token voor {createdToken.name}</h3>
+            <p><code>{createdToken.value}</code></p>
+            <p className={styles.formHint}>
+              Kopieer deze token nu en bezorg hem aan de klant. Hij wordt om veiligheidsredenen niet bewaard en kan later niet meer getoond worden.
+            </p>
+          </div>
+        )}
 
         <div className={styles.card}>
           <h3>Nieuwe token</h3>
@@ -173,7 +184,6 @@ export default function AdminTokensPage() {
                 <div>
                   <strong>{token.name}</strong>
                   <div>E-mail: {token.email}</div>
-                  <div>Token: {token.value}</div>
                   <div>Vervalt: {token.expiresAt ? formatDate(token.expiresAt) : 'Nooit'}</div>
                 </div>
                 <div className={styles.actions}>
