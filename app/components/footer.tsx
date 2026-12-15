@@ -49,7 +49,7 @@ export default function Footer() {
                     <p>Telefoon: <a href="tel:+32470846932">+32 470 84 69 32</a></p>
                     <p>Email: <a href="mailto:&#105;&#110;&#102;&#111;&#64;&#118;&#105;&#103;&#105;&#108;&#105;&#115;&#108;&#97;&#119;&#99;&#111;&#110;&#115;&#117;&#108;&#116;&#46;&#98;&#101;">&#105;&#110;&#102;&#111;&#64;&#118;&#105;&#103;&#105;&#108;&#105;&#115;&#108;&#97;&#119;&#99;&#111;&#110;&#115;&#117;&#108;&#116;&#46;&#98;&#101;</a></p>
                     <p>Ondernemingsnummer: BE0804.955.587</p>
-                    <p>Rekeningnummer: BE51 7340 7260 9862</p>
+                    <p>Bankrelatie: BE51 7340 7260 9862</p>
                     <p className={styles.footerCopyright}>
                         &copy; {new Date().getFullYear()} Vigilis Law Consult CommV.
                     </p>

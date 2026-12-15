@@ -64,6 +64,18 @@ export default function Reservatie() {
         'Juli', 'Augustus', 'September', 'Oktober', 'November', 'December'
     ];
 
+    // Een kolom is op een telefoon ongeveer 45px breed; daar past alleen
+    // de afkorting in. CSS kiest welke van de twee zichtbaar is.
+    const weekDays = [
+        { full: 'Maandag', short: 'Ma' },
+        { full: 'Dinsdag', short: 'Di' },
+        { full: 'Woensdag', short: 'Wo' },
+        { full: 'Donderdag', short: 'Do' },
+        { full: 'Vrijdag', short: 'Vr' },
+        { full: 'Zaterdag', short: 'Za' },
+        { full: 'Zondag', short: 'Zo' }
+    ];
+
     const timeSlots = [
         '06:00', '06:30', '07:00', '07:30', '08:00', '08:30',
         '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
@@ -225,7 +237,9 @@ export default function Reservatie() {
             setEndTime('');
 
             const dateStr = `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`;
-            const response = await fetch(apiUrl(`/api/reservations?date=${dateStr}`));
+            const response = await fetch(apiUrl(`/api/reservations?date=${dateStr}`), {
+                credentials: 'include'
+            });
             if (!response.ok) {
                 setBusySlots([]);
                 return;
@@ -252,7 +266,9 @@ export default function Reservatie() {
     useEffect(() => {
         const fetchBlockedDays = async () => {
             const month = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, '0')}`;
-            const response = await fetch(apiUrl(`/api/reservations?month=${month}`));
+            const response = await fetch(apiUrl(`/api/reservations?month=${month}`), {
+                credentials: 'include'
+            });
             if (!response.ok) {
                 setBlockedDays(new Set());
                 return;
@@ -353,12 +369,12 @@ export default function Reservatie() {
         <div>
             <Header />
             <section className={styles.reservatie}>
-                <h2>Reservatie</h2>
+                <h2>Boeking voor lesopdrachten</h2>
                 <div className={styles.sessionBar}>
                     <span>Ingelogd als <strong>{sessionEmail}</strong></span>
                     <button type="button" onClick={handleLogout} className={styles.logoutButton}>Afmelden</button>
                 </div>
-                <p>Voor het maken van een reservatie of afspraak kan u gebruik maken van onderstaande kalender. <em>Zijn er problemen dan kunt u mij contacteren via email: <Link href="mailto:&#105;&#110;&#102;&#111;&#64;&#118;&#105;&#103;&#105;&#108;&#105;&#115;&#108;&#97;&#119;&#99;&#111;&#110;&#115;&#117;&#108;&#116;&#46;&#98;&#101;?subject=Probleem met afspraak te maken via website">&#105;&#110;&#102;&#111;&#64;&#118;&#105;&#103;&#105;&#108;&#105;&#115;&#108;&#97;&#119;&#99;&#111;&#110;&#115;&#117;&#108;&#116;.&#98;&#101;</Link></em></p>
+                <p>Voor het maken van een boeking kan u gebruik maken van onderstaande kalender. <em>Zijn er problemen dan kunt u mij contacteren via email: <Link href="mailto:&#105;&#110;&#102;&#111;&#64;&#118;&#105;&#103;&#105;&#108;&#105;&#115;&#108;&#97;&#119;&#99;&#111;&#110;&#115;&#117;&#108;&#116;&#46;&#98;&#101;?subject=Probleem met afspraak te maken via website">&#105;&#110;&#102;&#111;&#64;&#118;&#105;&#103;&#105;&#108;&#105;&#115;&#108;&#97;&#119;&#99;&#111;&#110;&#115;&#117;&#108;&#116;.&#98;&#101;</Link></em></p>
             
                 <div id='calendarContainer' className={styles.calendarContainer}>
                     <div className={styles.calendarHeader}>
@@ -372,13 +388,12 @@ export default function Reservatie() {
                     
                     <div className={styles["grid-container"]}>
                         <div className={styles["grid-header"]}>
-                            <div className={styles["grid-item"]}>Maandag</div>
-                            <div className={styles["grid-item"]}>Dinsdag</div>
-                            <div className={styles["grid-item"]}>Woensdag</div>
-                            <div className={styles["grid-item"]}>Donderdag</div>
-                            <div className={styles["grid-item"]}>Vrijdag</div>
-                            <div className={styles["grid-item"]}>Zaterdag</div>
-                            <div className={styles["grid-item"]}>Zondag</div>
+                            {weekDays.map((day) => (
+                                <div key={day.full} className={styles["grid-item"]}>
+                                    <span className={styles.dayFull}>{day.full}</span>
+                                    <span className={styles.dayShort}>{day.short}</span>
+                                </div>
+                            ))}
                         </div>
                         <div className={styles.calendarGrid}>
                             {calendarDays.map((day, index) => (
@@ -412,7 +427,7 @@ export default function Reservatie() {
                         <button type="button" onClick={goToCalendar} className={styles.backButton}>&larr; Andere datum</button>
                     </div>
                     <form onSubmit={handleSubmit}>
-                        <h3>Afspraak maken voor {formattedDate}</h3>
+                        <h3>Boeking maken voor volgende datum: {formattedDate}</h3>
                         <label htmlFor="name">Naam:</label>
                         <input type="text" id="name" name="name" required />
 
@@ -473,7 +488,7 @@ export default function Reservatie() {
             {showModal && (submitMessage || submitError) && (
                 <div className={styles.modalOverlay} onClick={submitMessage ? closeAndLogout : closeModal}>
                     <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
-                        <button className={styles.modalClose} onClick={submitMessage ? closeAndLogout : closeModal} aria-label="Sluiten">×</button>
+                        <button className={styles.modalClose} onClick={submitMessage ? closeAndLogout : closeModal} aria-label="Sluiten">x</button>
                         {submitMessage && (
                             <>
                                 <div className={styles.modalIconSuccess}>✓</div>

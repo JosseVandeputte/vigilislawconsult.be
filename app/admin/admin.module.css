@@ -7,7 +7,8 @@
 }
 
 .admin h2 {
-  font-size: 1.75rem;
+  /* Bereikt 1.75rem vanaf 1024px, waar de desktopweergave begint. */
+  font-size: clamp(1.35rem, 1rem + 1.2vw, 1.75rem);
   margin: 0 0 2rem;
   font-weight: 700;
 }
@@ -333,6 +334,9 @@
   font-size: 0.9rem;
   color: rgba(var(--blue-rgb), 0.85);
   min-width: 0;
+  /* Tokenwaarden en e-mailadressen bevatten geen spatie; zonder dit
+     duwen ze de hele rij breder dan het scherm. */
+  overflow-wrap: anywhere;
 }
 
 .listItem > div:first-child strong {
@@ -396,6 +400,11 @@
   background-color: var(--brown) !important;
   color: var(--blue) !important;
   border-color: var(--brown) !important;
+}
+
+/* Dagweergave is enkel nodig op smallere schermen; desktop houdt Week/Maand. */
+.viewToggle .dayToggle {
+  display: none;
 }
 
 /* ── Calendar legend ──────────────────────────────── */
@@ -715,4 +724,184 @@
   color: var(--blue);
   font-size: 1.1rem;
   font-weight: 700;
+}
+/* ───────────────────────────────────────────────────
+   Responsive — tablet en telefoon
+   ─────────────────────────────────────────────────── */
+
+@media (max-width: 1023px) {
+  .admin {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .viewToggle .dayToggle {
+    display: inline-block;
+  }
+
+  .card,
+  .calendarCard {
+    padding: 1.25rem;
+  }
+
+  .popover {
+    /* De popover volgt normaal de muisklik. Op een aanraakscherm valt hij
+       daarmee half buiten beeld, dus wordt het een paneel onderaan.
+       !important omdat de coordinaten als inline-stijl meekomen. */
+    position: fixed !important;
+    left: 1rem !important;
+    right: 1rem !important;
+    top: auto !important;
+    bottom: 1rem !important;
+    width: auto !important;
+    max-height: 80dvh;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .admin {
+    padding: 1.25rem 1rem;
+  }
+
+  .admin h2 {
+    margin-bottom: 1.25rem;
+  }
+
+  .card,
+  .calendarCard {
+    padding: 1rem;
+    border-radius: 10px;
+  }
+
+  .cardHeader {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  /* Formulierrijen: velden van 220px passen niet naast elkaar. */
+  .tokenActions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .formField {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .tokenActions button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .tokenActions input:not([type="checkbox"]),
+  .tokenActions select,
+  .card input:not([type="checkbox"]),
+  .card select {
+    width: 100%;
+    /* 16px voorkomt dat iOS automatisch inzoomt bij het focussen. */
+    font-size: 1rem;
+    min-height: 44px;
+  }
+
+  /* Lijstitems: tekst boven, knoppen eronder in plaats van ernaast. */
+  .listItem {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+  }
+
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    min-width: 0;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .actions button {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+
+  .actions .status {
+    flex-basis: 100%;
+  }
+
+  .detailActions button {
+    min-height: 44px;
+  }
+
+  .viewToggle {
+    flex-wrap: wrap;
+  }
+
+  .viewToggle button {
+    flex: 1 1 auto;
+    min-height: 40px;
+  }
+
+  .legend {
+    gap: 0.6rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  .pageSizePicker {
+    flex-wrap: wrap;
+  }
+
+  .pageBtn {
+    min-width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  /* FullCalendar: titel en knoppen onder elkaar, anders loopt de
+     werkbalk over de rand. */
+  .calendarCard :global(.fc .fc-toolbar) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+
+  .calendarCard :global(.fc .fc-toolbar-title) {
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .calendarCard :global(.fc .fc-button) {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  .calendarCard :global(.fc .fc-col-header-cell) {
+    font-size: 0.62rem;
+    letter-spacing: 0.02em;
+  }
+
+  .calendarCard :global(.fc .fc-timegrid-slot-label-cushion),
+  .calendarCard :global(.fc .fc-timegrid-axis-cushion) {
+    font-size: 0.7rem;
+  }
+
+  .calendarCard :global(.fc-event-title),
+  .calendarCard :global(.fc-event-time) {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin {
+    padding: 1rem 0.75rem;
+  }
+
+  .loginCard {
+    padding: 2rem 1.25rem;
+  }
+
+  .actions button {
+    /* Twee knoppen per rij in plaats van vier piepkleine. */
+    flex: 1 1 calc(50% - 0.25rem);
+  }
 }

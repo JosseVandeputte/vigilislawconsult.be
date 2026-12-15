@@ -9,47 +9,37 @@ interface AanbodItem {
 const aanbod: AanbodItem[] = [
     {
         title: "Docent bewakingswetgeving",
-        description: "Expertise in bewakingswetgeving en wetgeving privédetective",
+        description: "Expertise in bewakingswetgeving en wetgeving privaat onderzoek met inbegrip van privacy wetgeving",
         list: ["Rechtsvakken", "Bijscholing", "Praktijkgericht"],
     },
     {
-        title: "SELOR coaching",
-        description: "Professionele begeleiding voor SELOR examens",
+        title: "Werkenvoor.be (SELOR) coaching",
+        description: "Professionele begeleiding bij de werkenvoor.be-examens",
         list: ["Persoonlijke aanpak", "Examenvoorbereiding", "Praktische tips"],
     },
     {
         title: "Vergunningsaanvragen",
-        description: "Begeleiding bij vergunningsaanvragen voor bewaking en detective",
+        description: "Begeleiding bij vergunningsaanvragen voor bewaking, beveiliging en privaat onderzoek",
         list: ["Complete begeleiding", "Dossieropvolging", "Expertise"],
     },
     {
         title: "Juridisch advies",
-        description: "Specialistisch juridisch advies aan de advocatuur",
-        list: ["Bewakingssector", "Privédetectives", "Rechtszaken"],
+        description: "Gespecialiseerd juridisch advies aan o.a. advocatuur, bewakingsondernemingen, ondernemingen alarm- en camerasystemen en privaat onderzoek",
+        list: ["Bewakingssector", "Privaat onderzoek", "Rechtszaken"],
     },
     {
-        title: "Overheidsadvies",
-        description: "Advies aan lokale overheden over veiligheidsbeleid",
-        list: ["Gemeenschapswachten", "Politiecoden", "Bestuurlijke handhaving"],
-    },
-    {
-        title: "Politieorganisatie",
-        description: "Advies over politiezones en fusies",
-        list: ["Zonering", "Fusies", "Optimalisatie"],
-    },
-    {
-        title: "Veldwachters",
-        description: "Advies over bijzondere veldwachters",
-        list: ["Aanstelling", "Bevoegdheden", "Werkzaamheden"],
+        title: "Overheidconsultancy",
+        description: "Advies aan overheden over het veiligheidsbeleid",
+        list: ["Gemeenschapswachten", "Politiecodexen", "Bestuurlijke handhaving", "Inzet private veiligheid", "Samenwerking politie en private bewaking"],
     },
     {
         title: "Studiemateriaal",
         description: "Ontwikkeling van lesmateriaal en publicaties",
-        list: ["Cursussen", "Vakartikelen", "Studieboeken"],
+        list: ["Cursussen", "Vakartikelen", "Studieboeken", "Lezingen"],
     },
     {
         title: "Kennisdeling",
-        description: "Lezingen en studiedagen over veiligheid",
+        description: "Lezingen en studiedagen over private veiligheid en privaat onderzoek",
         list: ["Workshops", "Conferenties", "Seminars"],
     },
 ];
