@@ -14,15 +14,15 @@ export default function WatKostHet() {
                     </span>
                 </div>
                 <div className={styles.desktopAdviezen}>
-                    <h3>Desktop Adviezen</h3>
+                    <h3>Uitgewerkte Adviezen</h3>
                     <p>Voor studie dossier en uitschrijven van het advies.</p>
                     <span className={styles.prijs}>
                         150 € / uur
                     </span>
                 </div>
                 <div className={styles.groteProjecten}>
-                    <h3>Grote Projecten</h3>
-                    <p>Voor meer informatie gelieve mij te contacteren via mail: <Link href="mailto:&#105;&#110;&#102;&#111;&#64;&#118;&#105;&#103;&#105;&#108;&#105;&#115;&#108;&#97;&#119;&#99;&#111;&#110;&#115;&#117;&#108;&#116;&#46;&#98;&#101;?subject=Aanvraag groot project">&#105;&#110;&#102;&#111;&#64;&#118;&#105;&#103;&#105;&#108;&#105;&#115;&#108;&#97;&#119;&#99;&#111;&#110;&#115;&#117;&#108;&#116;&#46;&#98;&#101;</Link></p>
+                    <h3>Grotere Projecten</h3>
+                    <p>Contacteer mij voor meer informatie: <Link href="mailto:&#105;&#110;&#102;&#111;&#64;&#118;&#105;&#103;&#105;&#108;&#105;&#115;&#108;&#97;&#119;&#99;&#111;&#110;&#115;&#117;&#108;&#116;&#46;&#98;&#101;?subject=Aanvraag groot project">&#105;&#110;&#102;&#111;&#64;&#118;&#105;&#103;&#105;&#108;&#105;&#115;&#108;&#97;&#119;&#99;&#111;&#110;&#115;&#117;&#108;&#116;&#46;&#98;&#101;</Link></p>
                     <span className={styles.prijs}>
                         Prijs in overleg besproken
                     </span>

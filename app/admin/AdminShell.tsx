@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
 import styles from './admin-layout.module.css';
 import { apiUrl } from '@/lib/api-url';
 
@@ -63,16 +64,80 @@ const navItems = [
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const [navOpen, setNavOpen] = useState(false);
+  const burgerRef = useRef<HTMLButtonElement>(null);
 
   const isLoginPage = pathname === '/admin/login' || pathname === '/admin';
+
+  // Bij een paginawissel het uitschuifmenu sluiten.
+  useEffect(() => {
+    setNavOpen(false);
+  }, [pathname]);
+
+  // Achtergrond niet laten meescrollen zolang het menu openstaat, en
+  // Escape sluit het menu en zet de focus terug op de menuknop.
+  useEffect(() => {
+    if (!navOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setNavOpen(false);
+        burgerRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previous;
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [navOpen]);
 
   if (isLoginPage) {
     return <>{children}</>;
   }
 
+  const currentPage = navItems.find((item) => item.href === pathname)?.label ?? 'Beheer';
+
+  const handleLogout = async () => {
+    await fetch(apiUrl('/api/admin/logout'), {
+      method: 'POST',
+      credentials: 'include',
+    });
+    window.location.href = '/admin/login';
+  };
+
   return (
     <div className={styles.shell}>
-      <aside className={styles.sidebar}>
+      <div className={styles.topbar}>
+        <span className={styles.topbarTitle}>{currentPage}</span>
+        <button
+          ref={burgerRef}
+          type="button"
+          className={`${styles.topbarBurger} ${navOpen ? styles.topbarBurgerOpen : ''}`}
+          aria-label={navOpen ? 'Menu sluiten' : 'Menu openen'}
+          aria-expanded={navOpen}
+          aria-controls="beheernavigatie"
+          onClick={() => setNavOpen((open) => !open)}
+        >
+          <span className={styles.burgerLine} />
+          <span className={styles.burgerLine} />
+          <span className={styles.burgerLine} />
+        </button>
+      </div>
+
+      {navOpen && (
+        <div
+          className={styles.backdrop}
+          onClick={() => setNavOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      <aside
+        id="beheernavigatie"
+        className={`${styles.sidebar} ${navOpen ? styles.sidebarOpen : ''}`}
+      >
         <div className={styles.brand}>
           <span className={styles.brandTitle}>Vigilis Law Consult</span>
           <span className={styles.brandSub}>Beheer</span>
@@ -84,6 +149,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               key={item.href}
               href={item.href}
               className={`${styles.navLink} ${pathname === item.href ? styles.navActive : ''}`}
+              onClick={() => setNavOpen(false)}
             >
               <span className={styles.navIcon}>{item.icon}</span>
               {item.label}
@@ -95,13 +161,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           <button
             type="button"
             className={styles.logoutButton}
-            onClick={async () => {
-              await fetch(apiUrl('/api/admin/logout'), {
-                method: 'POST',
-                credentials: 'include',
-              });
-              window.location.href = '/admin/login';
-            }}
+            onClick={handleLogout}
           >
             <span className={styles.navIcon}>
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

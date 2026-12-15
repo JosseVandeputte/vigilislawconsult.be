@@ -26,18 +26,9 @@ export default function WieBenIk() {
                             <li><Medal /><span>Private veiligheid</span></li>
                         </ul>
                     </div>
-                    <div className={styles.onderwijs}>
+                    <div className={styles.advp}>
                         <h3>Onderwijservaring</h3>
-                        <ul>
-                            <li>
-                                <h4>Syntra-west</h4>
-                                <p>Docent rechtsvakken voor diverse opleidingen sinds 2000</p>
-                            </li>
-                            <li>
-                                <h4>SERIS Academy</h4>
-                                <p>Docent rechtsvakken voor beveiligingsopleidingen sinds 2020</p>
-                            </li>
-                        </ul>
+                        <p>Docent rechtsvakken voor diverse opleidingen sinds 2000 aan verschillende vergunde opleidingsinstellingen voor private veiligheid en privaat onderzoek</p>
                     </div>
                     <div className={styles['meer-info']}>
                         <h3>Meer info</h3>
@@ -50,10 +41,9 @@ export default function WieBenIk() {
                         <h3>Expertise Gebieden</h3>
                         <ul>
                             <li>Bewakingswetgeving</li>
-                            <li>Privédetectives</li>
+                            <li>Privaat onderzoek</li>
                             <li>Gemeenschapswachten</li>
-                            <li>Politiecodexen</li>
-                            <li>Bestuurlijke handhaving</li>
+                            <li>Data protection officer voor privaat onderzoek</li>
                         </ul>
                     </div>
                 </aside>

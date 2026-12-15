@@ -12,14 +12,14 @@ export default function Privacy() {
         
         <section className={styles.section}>
           <p>
-            Deze website maakt uitsluitend gebruik van functionele cookies. Dit zijn cookies die noodzakelijk zijn voor het correct functioneren van de website. Ze slaan bijvoorbeeld uw taalvoorkeur of andere technische gegevens op, zodat u de website optimaal kunt gebruiken.
+            Deze website maakt uitsluitend gebruik van functionele cookies.
           </p>
         </section>
 
         <section className={styles.section}>
           <h2>Wat zijn functionele cookies?</h2>
           <p>
-            Functionele cookies zijn essentieel voor het technisch functioneren van de website. Ze zorgen ervoor dat de website correct werkt en dat u de gewenste pagina&apos;s kunt bereiken. Deze cookies slaan geen persoonlijke gegevens op en zijn niet bedoeld voor tracking of profilering van gebruikers.
+            Functionele cookies zijn essentieel voor het technisch functioneren van de website. Ze zorgen ervoor dat de website correct werkt en dat u de gewenste pagina&apos;s kunt bereiken. Deze cookies verwerken geen persoonsgegevens. Ze kunnen niet gebruikt worden voor tracking of profilering van gebruikers.
           </p>
         </section>
 

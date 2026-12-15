@@ -6,6 +6,15 @@
   background: var(--white);
 }
 
+/* ── Mobiele topbalk (verborgen op desktop) ──────── */
+.topbar {
+  display: none;
+}
+
+.backdrop {
+  display: none;
+}
+
 /* ── Sidebar ─────────────────────────────────────── */
 .sidebar {
   width: 240px;
@@ -74,6 +83,17 @@
   color: var(--blue) !important;
 }
 
+/* Goud op donkerblauw: duidelijk zichtbare focusrand, binnen de rij. */
+.sidebar :focus-visible,
+.topbar :focus-visible {
+  outline-color: var(--brown);
+}
+
+.navLink:focus-visible,
+.logoutButton:focus-visible {
+  outline-offset: -3px;
+}
+
 .navIcon {
   display: flex;
   align-items: center;
@@ -115,4 +135,111 @@
   min-width: 0;
   height: 100%;
   overflow-y: auto;
+}
+
+/* ───────────────────────────────────────────────────
+   Tablet en telefoon: de vaste zijbalk van 240px laat
+   op een telefoon maar ~55px over voor de inhoud. Hij
+   wordt hier een uitschuifmenu met een topbalk.
+   ─────────────────────────────────────────────────── */
+@media (max-width: 1023px) {
+  .shell {
+    flex-direction: column;
+    height: 100dvh;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 3.5rem;
+    padding: 0 0.75rem;
+    background-color: var(--blue);
+    flex-shrink: 0;
+  }
+
+  .topbarTitle {
+    color: var(--pure-white);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .topbarBurger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .burgerLine {
+    display: block;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--brown);
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+
+  .topbarBurgerOpen .burgerLine:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .topbarBurgerOpen .burgerLine:nth-child(2) {
+    opacity: 0;
+  }
+
+  .topbarBurgerOpen .burgerLine:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    height: 100dvh;
+    z-index: 1200;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+
+  .sidebarOpen {
+    transform: translateX(0);
+    /* Alleen een schaduw als de lade open is; dicht scheen ze door aan de rand. */
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25);
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    background: rgba(0, 0, 0, 0.45);
+  }
+
+  .navLink,
+  .logoutButton {
+    /* Ruimere rijen voor vingers in plaats van een muisaanwijzer. */
+    min-height: 44px;
+    font-size: 0.95rem;
+  }
+
+  .content {
+    flex: 1;
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar {
+    transition: none;
+  }
 }

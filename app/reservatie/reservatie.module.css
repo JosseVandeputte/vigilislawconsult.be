@@ -11,14 +11,14 @@
 
     h2 {
         color: var(--blue);
-        font-size: 2.5rem;
+        font-size: var(--fs-section-title);
         margin: 2rem 0 1rem;
         font-weight: 600;
         text-align: center;
     }
 
     > p {
-        font-size: 1.2rem;
+        font-size: var(--fs-lead);
         line-height: 1.6;
         margin-bottom: 2rem;
         text-align: center;
@@ -78,7 +78,7 @@
 
             h3 {
                 color: var(--blue);
-                font-size: 1.8rem;
+                font-size: var(--fs-panel-title);
                 font-weight: 600;
                 margin: 0;
                 text-align: center;
@@ -283,7 +283,7 @@
 
         h3 {
             color: var(--blue);
-            font-size: 1.8rem;
+            font-size: var(--fs-panel-title);
             font-weight: 600;
             margin-bottom: 1.5rem;
             text-align: center;
@@ -359,7 +359,7 @@
 
         h3 {
             color: var(--blue);
-            font-size: 1.8rem;
+            font-size: var(--fs-panel-title);
             font-weight: 600;
             margin-bottom: 1rem;
         }
@@ -535,5 +535,140 @@
 
     &:hover {
         background-color: var(--blue);
+    }
+}
+/* Korte dagnaam (Ma, Di, ...) alleen tonen als de kolom te smal wordt. */
+.dayShort {
+    display: none;
+}
+
+/* ── Tablet liggend ─────────────────────────────────────────────── */
+@media (max-width: 1099px) {
+    .reservatie {
+        /* Deze pagina staat niet in <main>, dus krijgt ze zelf een zijmarge. */
+        width: 100%;
+        padding: 1rem 1.5rem;
+        min-height: auto;
+    }
+}
+
+/* ── Tablet staand en telefoon ──────────────────────────────────── */
+@media (max-width: 767px) {
+    .reservatie {
+        padding: 0.5rem 1rem 1rem;
+
+        h2 {
+            margin: 1rem 0;
+            line-height: 1.2;
+        }
+
+        > p {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .sessionBar {
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .calendarContainer {
+            padding: 0.5rem;
+
+            .calendarHeader {
+                padding: 0 0.25rem;
+
+                .navButton {
+                    /* Kleiner, maar nog steeds een aanraakzone van 44px. */
+                    width: 2.75rem;
+                    height: 2.75rem;
+                    flex-shrink: 0;
+                }
+            }
+
+            .grid-container {
+                .grid-header .grid-item {
+                    padding: 0.6rem 0;
+                    font-size: 0.8rem;
+                }
+
+                .grid-item {
+                    /* 1rem padding links en rechts liet nog 13px over voor
+                       het dagnummer; dat past niet. */
+                    padding: 0.25rem;
+                    min-height: 2.75rem;
+                    font-size: 0.95rem;
+                }
+            }
+
+            .goFormRow {
+                justify-content: stretch;
+            }
+
+            .goFormButton {
+                width: 100%;
+            }
+        }
+
+        .formContainer {
+            padding: 1.25rem 1rem;
+
+            .submitButton {
+                width: 100%;
+                justify-content: center;
+                align-self: stretch;
+            }
+        }
+
+        .gateContainer {
+            padding: 1.5rem 1.25rem;
+            margin: 1rem auto;
+        }
+
+        .gateForm .gateButton {
+            width: 100%;
+            align-self: stretch;
+        }
+    }
+
+    .modal {
+        padding: 2rem 1.25rem 1.5rem;
+    }
+
+    .modalActionButton {
+        width: 100%;
+    }
+}
+
+/* Pas onder 640px worden de kolommen te smal voor "Woensdag"; op een
+   tablet blijven de volledige dagnamen staan. */
+@media (max-width: 640px) {
+    .reservatie .dayFull {
+        display: none;
+    }
+
+    .reservatie .dayShort {
+        display: inline;
+    }
+}
+
+/* ── Kleine telefoon ────────────────────────────────────────────── */
+@media (max-width: 480px) {
+    .reservatie .calendarContainer {
+        /* Tussen twee ronde knoppen blijft weinig plaats voor "September 2026". */
+        .calendarHeader h3 {
+            font-size: 1.1rem;
+        }
+
+        .grid-container .grid-header .grid-item {
+            font-size: 0.72rem;
+            padding: 0.5rem 0;
+        }
+
+        .grid-container .grid-item {
+            min-height: 2.5rem;
+            font-size: 0.875rem;
+        }
     }
 }

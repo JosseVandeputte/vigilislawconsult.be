@@ -55,7 +55,7 @@ export default function AdminCalendarPage() {
   const [blockedSlots, setBlockedSlots] = useState<BlockedSlot[]>([]);
   const [selected, setSelected] = useState<Reservation | null>(null);
   const [popoverPosition, setPopoverPosition] = useState<{ x: number; y: number } | null>(null);
-  const [calendarView, setCalendarView] = useState<'timeGridWeek' | 'dayGridMonth'>('timeGridWeek');
+  const [calendarView, setCalendarView] = useState<'timeGridDay' | 'timeGridWeek' | 'dayGridMonth'>('timeGridWeek');
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const calendarRef = useRef<FullCalendar | null>(null);
@@ -95,6 +95,14 @@ export default function AdminCalendarPage() {
     fetchReservations();
     fetchBlockedSlots();
   }, [ready, isLoggedIn, fetchReservations, fetchBlockedSlots]);
+
+  // Een weekoverzicht met zeven kolommen is op een telefoon onleesbaar,
+  // dus daar starten we in dagweergave. Daarna bepaalt de gebruiker zelf.
+  useEffect(() => {
+    if (!window.matchMedia('(max-width: 767px)').matches) return;
+    setCalendarView('timeGridDay');
+    calendarRef.current?.getApi().changeView('timeGridDay');
+  }, []);
 
   const updateReservationStatus = async (id: string, status: Reservation['status']) => {
     setError(null);
@@ -190,6 +198,16 @@ export default function AdminCalendarPage() {
           <div className={styles.cardHeader}>
             <h3>Kalender overzicht</h3>
             <div className={styles.viewToggle}>
+              <button
+                type="button"
+                className={`${styles.dayToggle} ${calendarView === 'timeGridDay' ? styles.activeToggle : ''}`}
+                onClick={() => {
+                  setCalendarView('timeGridDay');
+                  calendarRef.current?.getApi().changeView('timeGridDay');
+                }}
+              >
+                Dag
+              </button>
               <button
                 type="button"
                 className={calendarView === 'timeGridWeek' ? styles.activeToggle : ''}

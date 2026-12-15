@@ -40,10 +40,10 @@ export default function ReservatiLoginPage() {
         <div>
             <Header />
             <section className={styles.reservatie}>
-                <h2>Reservatie</h2>
+                <h2>Boeking voor lesopdrachten</h2>
                 <div className={styles.gateContainer}>
-                    <h3>Toegang tot reservatie</h3>
-                    <p>Vul uw e-mailadres en toegangscode in om de reservatiepagina te openen.</p>
+                    <h3>Toegang tot boeking</h3>
+                    <p>Vul uw e-mailadres en toegangscode in om de boekingspagina te openen.</p>
                     <form onSubmit={handleSubmit} className={styles.gateForm}>
                         <label htmlFor="gate-email">E-mailadres</label>
                         <input

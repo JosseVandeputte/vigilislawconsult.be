@@ -6,7 +6,7 @@ import { apiUrl } from '@/lib/api-url';
 
 /**
  * Checks auth status by calling GET /api/admin/me.
- * The adminToken HttpOnly cookie is sent automatically (credentials: 'include').
+ * The adminSession HttpOnly cookie is sent automatically (credentials: 'include').
  */
 export const useAdminAuth = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
