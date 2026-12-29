@@ -38,7 +38,7 @@ export default function Footer() {
                             <Link href="/">Boeking voor lesopdrachten (binnenkort beschikbaar)</Link>
                         </li>
                         <li>
-                            <Link href="/privacy">Privacybeleid / Gebruiksvoorwaarden / Cookiebeleid</Link>
+                            <Link href="/privacy">Privacybeleid / Cookiebeleid</Link>
                         </li>
                     </ul>
                 </div>
