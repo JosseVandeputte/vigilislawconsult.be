@@ -431,10 +431,10 @@ export default function Reservatie() {
                         <label htmlFor="name">Naam:</label>
                         <input type="text" id="name" name="name" required />
 
-                        <label htmlFor="email">Email:</label>
+                        <label htmlFor="email">E-mail:</label>
                         <input type="email" id="email" name="email" required defaultValue={sessionEmail ?? ''} disabled/>
 
-                        <label htmlFor="startTime">Gewenst start uur:</label>
+                        <label htmlFor="startTime">Gewenst startuur:</label>
                         <select
                             id="startTime"
                             name="startTime"
@@ -452,13 +452,13 @@ export default function Reservatie() {
                                 }
                             }}
                         >
-                            <option value="">Selecteer een gewenst start uur</option>
+                            <option value="">Selecteer een gewenst startuur</option>
                             {availableStartTimes.map((slot) => (
                                 <option key={slot} value={slot}>{slot}</option>
                             ))}
                         </select>
 
-                        <label htmlFor="endTime">Gewenst eind uur:</label>
+                        <label htmlFor="endTime">Gewenst einduur:</label>
                         <select
                             id="endTime"
                             name="endTime"
@@ -466,7 +466,7 @@ export default function Reservatie() {
                             value={endTime}
                             onChange={(e) => setEndTime(e.target.value)}
                         >
-                            <option value="">Selecteer een gewenst eind uur</option>
+                            <option value="">Selecteer een gewenst einduur</option>
                             {endTimeOptions.map((slot) => (
                                 <option key={slot} value={slot}>{slot}</option>
                             ))}
@@ -474,7 +474,7 @@ export default function Reservatie() {
 
                         <label htmlFor="description">Beschrijving van de afspraak:</label>
                         <em>
-                            Is de tijd die u wilt niet beschrikbaar in bovenstaande lijst? Gelieve dan in het beschrijvingsveld uw gewenste tijdstip te vermelden, en ik zal mijn best doen om hier rekening mee te houden bij het plannen van de afspraak.
+                            Is de tijd die u wilt niet beschikbaar in bovenstaande lijst? Gelieve dan in het beschrijvingsveld uw gewenste tijdstip te vermelden, en ik zal mijn best doen om hier rekening mee te houden bij het plannen van de afspraak.
                         </em>
                         <textarea id="description" name="description" rows={6} required></textarea>
 

@@ -115,7 +115,7 @@ export default function AdminAuditPage() {
                       <div>{log.message}</div>
                       <div>{log.entityType} • {log.entityId}</div>
                       {log.data?.name && <div><strong>Naam:</strong> {log.data.name}</div>}
-                      {log.data?.email && <div><strong>Email:</strong> {log.data.email}</div>}
+                      {log.data?.email && <div><strong>E-mail:</strong> {log.data.email}</div>}
                       {log.data?.date && <div><strong>Datum:</strong> {formatDateTime(log.data.date)}</div>}
                       {log.data?.startTime && log.data?.endTime && (
                         <div><strong>Tijd:</strong> {log.data.startTime} - {log.data.endTime}</div>

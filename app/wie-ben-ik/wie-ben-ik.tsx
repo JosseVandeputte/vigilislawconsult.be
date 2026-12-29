@@ -38,7 +38,7 @@ export default function WieBenIk() {
                 </div>
                 <aside>
                     <div>
-                        <h3>Expertise Gebieden</h3>
+                        <h3>Expertisegebieden</h3>
                         <ul>
                             <li>Bewakingswetgeving</li>
                             <li>Privaat onderzoek</li>

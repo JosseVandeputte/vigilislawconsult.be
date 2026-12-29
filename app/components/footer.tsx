@@ -26,19 +26,19 @@ export default function Footer() {
                             <Link href="/#wie-ben-ik" onClick={(e) => scrollToSection(e, 'wie-ben-ik')}>Wie ben ik?</Link>
                         </li>
                         <li>
-                            <Link href="/#ons-aanbod" onClick={(e) => scrollToSection(e, 'ons-aanbod')}>Ons Aanbod</Link>
+                            <Link href="/#ons-aanbod" onClick={(e) => scrollToSection(e, 'ons-aanbod')}>Ons aanbod</Link>
                         </li>
                         <li>
                             <Link href="/#wat-kost-het" onClick={(e) => scrollToSection(e, 'wat-kost-het')}>Wat kost het?</Link>
                         </li>
-                        <li>
-                            <Link href="/#nuttige-links" onClick={(e) => scrollToSection(e, 'nuttige-links')}>Nuttige Links & Info</Link>
-                        </li>
                         {/* <li>
-                            <Link href="/reservatie">Reservatie</Link>
+                            <Link href="/#nuttige-links" onClick={(e) => scrollToSection(e, 'nuttige-links')}>Nuttige links & info</Link>
                         </li> */}
                         <li>
-                            <Link href="/privacy">Privacybeleid / Gebruiksvoorwaarden / Cookiebeleid</Link>
+                            <Link href="/">Boeking voor lesopdrachten (binnenkort beschikbaar)</Link>
+                        </li>
+                        <li>
+                            <Link href="/privacy">Privacybeleid / Cookiebeleid</Link>
                         </li>
                     </ul>
                 </div>
@@ -47,7 +47,7 @@ export default function Footer() {
                     <p>Naam: Filip Scheemaker</p>
                     <p>Adres: 18-oktoberstraat 27 <br/> 8000 Brugge</p> 
                     <p>Telefoon: <a href="tel:+32470846932">+32 470 84 69 32</a></p>
-                    <p>Email: <a href="mailto:&#105;&#110;&#102;&#111;&#64;&#118;&#105;&#103;&#105;&#108;&#105;&#115;&#108;&#97;&#119;&#99;&#111;&#110;&#115;&#117;&#108;&#116;&#46;&#98;&#101;">&#105;&#110;&#102;&#111;&#64;&#118;&#105;&#103;&#105;&#108;&#105;&#115;&#108;&#97;&#119;&#99;&#111;&#110;&#115;&#117;&#108;&#116;&#46;&#98;&#101;</a></p>
+                    <p>E-mail: <a href="mailto:&#105;&#110;&#102;&#111;&#64;&#118;&#105;&#103;&#105;&#108;&#105;&#115;&#108;&#97;&#119;&#99;&#111;&#110;&#115;&#117;&#108;&#116;&#46;&#98;&#101;">&#105;&#110;&#102;&#111;&#64;&#118;&#105;&#103;&#105;&#108;&#105;&#115;&#108;&#97;&#119;&#99;&#111;&#110;&#115;&#117;&#108;&#116;&#46;&#98;&#101;</a></p>
                     <p>Ondernemingsnummer: BE0804.955.587</p>
                     <p>Bankrelatie: BE51 7340 7260 9862</p>
                     <p className={styles.footerCopyright}>

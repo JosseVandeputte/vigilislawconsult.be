@@ -1,5 +1,9 @@
-Options -MultiViews
+Options -MultiViews -Indexes
 RewriteEngine On
+
+# Always redirect to HTTPS (must come before the other rules)
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Serve extensionless routes from exported .html files (e.g. /admin/login -> /admin/login.html)
 RewriteCond %{REQUEST_FILENAME} !-f
@@ -13,3 +17,16 @@ RewriteRule ^ - [L]
 
 # Use Next exported custom not-found page
 ErrorDocument 404 /404.html
+
+# Security headers (skipped silently if the host has no mod_headers)
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Test mode: only reports violations in the browser console, blocks nothing.
+  # Once booking, login and admin work without CSP warnings, rename to Content-Security-Policy.
+  # 'unsafe-inline' is required: the Next.js static export uses inline scripts.
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.vigilislawconsult.be; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+</IfModule>

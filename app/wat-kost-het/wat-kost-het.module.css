@@ -54,6 +54,12 @@
             margin-top: auto;
             padding-top: 1rem;
             border-top: 1px solid rgba(0, 0, 0, 0.1);
+
+            .prijsExcl {
+                font-size: var(--fs-lead);
+                font-weight: 400;
+                color: var(--brown);
+            }
         }
     }
 }
