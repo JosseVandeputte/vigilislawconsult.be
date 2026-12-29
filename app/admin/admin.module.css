@@ -292,6 +292,69 @@
   background-color: var(--danger-dark) !important;
 }
 
+/* ── Token opnieuw tonen ──────────────────────────── */
+.revealForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(var(--blue-rgb), 0.1);
+  max-width: 28rem;
+}
+
+.revealForm .error {
+  margin: 0;
+}
+
+.revealValue {
+  display: block;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: var(--pure-white);
+  border: 1px solid rgba(var(--blue-rgb), 0.15);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  color: var(--blue);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.revealButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.revealButtons button {
+  border: none;
+  background-color: var(--brown);
+  color: var(--blue);
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.revealButtons button:hover {
+  background-color: var(--blue);
+  color: var(--pure-white);
+}
+
+.revealButtons button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.revealButtons .secondaryButton {
+  background-color: transparent;
+  color: var(--blue);
+  box-shadow: inset 0 0 0 1px rgba(var(--blue-rgb), 0.35);
+}
+
 /* ── List ─────────────────────────────────────────── */
 .listSubheading {
   margin: 1.1rem 0 0.5rem;
