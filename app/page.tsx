@@ -17,7 +17,7 @@ export default function Home() {
         <WieBenIk />
         <OnsAanbod />
         <WatKostHet />
-        <NuttigeLinksInfo />
+        {/* <NuttigeLinksInfo /> */}
       </main>
       <Footer />
     </div>

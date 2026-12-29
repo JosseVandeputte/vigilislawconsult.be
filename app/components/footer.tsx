@@ -31,12 +31,12 @@ export default function Footer() {
                         <li>
                             <Link href="/#wat-kost-het" onClick={(e) => scrollToSection(e, 'wat-kost-het')}>Wat kost het?</Link>
                         </li>
-                        <li>
-                            <Link href="/#nuttige-links" onClick={(e) => scrollToSection(e, 'nuttige-links')}>Nuttige Links & Info</Link>
-                        </li>
                         {/* <li>
-                            <Link href="/reservatie">Reservatie</Link>
+                            <Link href="/#nuttige-links" onClick={(e) => scrollToSection(e, 'nuttige-links')}>Nuttige Links & Info</Link>
                         </li> */}
+                        <li>
+                            <Link href="/">Boeking voor lesopdrachten (binnenkort beschikbaar)</Link>
+                        </li>
                         <li>
                             <Link href="/privacy">Privacybeleid / Gebruiksvoorwaarden / Cookiebeleid</Link>
                         </li>
