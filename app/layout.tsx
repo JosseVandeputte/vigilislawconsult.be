@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Vigilis Law Consult",
-  description: "Vigilis Law Consult is a Belgian law firm specializing in data protection, privacy, and IT law."
+  description: "Vigilis Law Consult - juridisch advies, opleiding en begeleiding in bewakingswetgeving, privaat onderzoek en veiligheidsbeleid. Gevestigd in Brugge."
 };
 
 export default function RootLayout({
