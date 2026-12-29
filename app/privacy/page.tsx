@@ -43,11 +43,14 @@ export default function Privacy() {
             Voor vragen over deze privacy- en cookieverklaring kunt u contact opnemen met:
           </p>
           <p><strong>Vigilis Law Consult</strong></p>
-          <p>Filip Scheemaker</p>
-          <p>18-oktoberstraat 27, 8000 Brugge</p>
-          <p>Telefoon: +32 470 84 69 32</p>
-          <p>E-mail: &#105;&#110;&#102;&#111;&#64;&#118;&#105;&#103;&#105;&#108;&#105;&#115;&#108;&#97;&#119;&#99;&#111;&#110;&#115;&#117;&#108;&#116;&#46;&#98;&#101;</p>
-          <p>Ondernemingsnummer: BE0804.955.587</p>
+          <ul>
+            <li>Filip Scheemaker</li>
+            <li>18-oktoberstraat 27, 8000 Brugge</li>
+            <li>Telefoon: +32 470 84 69 32</li>
+            <li>E-mail: &#105;&#110;&#102;&#111;&#64;&#118;&#105;&#103;&#105;&#108;&#105;&#115;&#108;&#97;&#119;&#99;&#111;&#110;&#115;&#117;&#108;&#116;&#46;&#98;&#101;</li>
+            <li>Ondernemingsnummer: BE0804.955.587</li>
+            <li>RPR Gent: afdeling Brugge</li>
+          </ul>
         </section>
       </div>
     </div>
