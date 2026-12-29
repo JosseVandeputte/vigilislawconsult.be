@@ -17,8 +17,9 @@ export default function WatKostHet() {
                     <h3>Uitgewerkte Adviezen</h3>
                     <p>Voor studie dossier en uitschrijven van het advies.</p>
                     <span className={styles.prijs}>
-                        150 € / uur
+                        150 € / uur <span className={styles.prijsExcl}>(excl. btw)</span>
                     </span>
+                    
                 </div>
                 <div className={styles.groteProjecten}>
                     <h3>Grotere Projecten</h3>
