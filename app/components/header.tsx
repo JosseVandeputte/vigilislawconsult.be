@@ -72,7 +72,7 @@ export default function Header() {
                         <Link href="/#wie-ben-ik" onClick={(e) => scrollToSection(e, 'wie-ben-ik')}>Wie ben ik?</Link>
                     </li>
                     <li>
-                        <Link href="/#ons-aanbod" onClick={(e) => scrollToSection(e, 'ons-aanbod')}>Ons Aanbod</Link>
+                        <Link href="/#ons-aanbod" onClick={(e) => scrollToSection(e, 'ons-aanbod')}>Ons aanbod</Link>
                     </li>
                     <li className={styles.logo}>
                         <Link href="/">
@@ -88,7 +88,7 @@ export default function Header() {
                         <Link href="/#wat-kost-het" onClick={(e) => scrollToSection(e, 'wat-kost-het')}>Wat kost het?</Link>
                     </li>
                     {/* <li>
-                        <Link href="/#nuttige-links" onClick={(e) => scrollToSection(e, 'nuttige-links')}>Nuttige Links & Info</Link>
+                        <Link href="/#nuttige-links" onClick={(e) => scrollToSection(e, 'nuttige-links')}>Nuttige links & info</Link>
                     </li> */}
                     <li>
                         <Link href="/">Boeking voor lesopdrachten (binnenkort beschikbaar)</Link>

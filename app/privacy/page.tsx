@@ -8,7 +8,7 @@ export default function Privacy() {
       <Header />
       <div className={styles.container}>
         <div className={styles.content}>
-        <h1>Privacy- en Cookieverklaring</h1>
+        <h1>Privacy- en cookieverklaring</h1>
         
         <section className={styles.section}>
           <p>

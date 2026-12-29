@@ -292,7 +292,7 @@ export default function AdminCalendarPage() {
             </div>
             <div className={styles.popoverContent}>
               <p><strong>Naam:</strong> {selected.name}</p>
-              <p><strong>Email:</strong> {selected.email}</p>
+              <p><strong>E-mail:</strong> {selected.email}</p>
               <p><strong>Datum:</strong> {formatDate(selected.date)}</p>
               <p><strong>Tijd:</strong> {selected.startTime} - {selected.endTime}</p>
               <p><strong>Beschrijving:</strong> {selected.description}</p>

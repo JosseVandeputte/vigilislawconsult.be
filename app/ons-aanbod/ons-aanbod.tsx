@@ -9,7 +9,7 @@ interface AanbodItem {
 const aanbod: AanbodItem[] = [
     {
         title: "Docent bewakingswetgeving",
-        description: "Expertise in bewakingswetgeving en wetgeving privaat onderzoek met inbegrip van privacy wetgeving",
+        description: "Expertise in bewakingswetgeving en wetgeving privaat onderzoek met inbegrip van privacywetgeving",
         list: ["Rechtsvakken", "Bijscholing", "Praktijkgericht"],
     },
     {
@@ -28,7 +28,7 @@ const aanbod: AanbodItem[] = [
         list: ["Bewakingssector", "Privaat onderzoek", "Rechtszaken"],
     },
     {
-        title: "Overheidconsultancy",
+        title: "Overheidsconsultancy",
         description: "Advies aan overheden over het veiligheidsbeleid",
         list: ["Gemeenschapswachten", "Politiecodexen", "Bestuurlijke handhaving", "Inzet private veiligheid", "Samenwerking politie en private bewaking"],
     },
@@ -47,7 +47,7 @@ const aanbod: AanbodItem[] = [
 export default function OnsAanbod() {
     return (
         <section id='ons-aanbod' className={styles.onsAanbod}>
-            <h2>Ons Aanbod</h2>
+            <h2>Ons aanbod</h2>
             <div className={styles.content}>
                 {aanbod.map((item) => (
                     <div key={item.title} className={styles.gridItem}>
