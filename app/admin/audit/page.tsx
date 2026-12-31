@@ -1,9 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import styles from '../admin.module.css';
-import { useRequireAdmin } from '../admin-utils';
-import { apiUrl } from '@/lib/api-url';
+import { loadAdminList, useRequireAdmin } from '../admin-utils';
 
 const formatDateTime = (value: string) => {
   const date = new Date(value);
@@ -45,26 +44,16 @@ export default function AdminAuditPage() {
     [logs, page, pageSize]
   );
 
-  const fetchLogs = useCallback(async () => {
-    if (!isLoggedIn) return;
-    const response = await fetch(apiUrl('/api/admin/audit'), {
-      credentials: 'include'
-    });
-
-    if (!response.ok) {
-      const data = await response.json().catch(() => null);
-      setError(data?.error ?? 'Kan activiteitslog niet laden.');
-      return;
-    }
-
-    const data = await response.json();
-    setLogs(Array.isArray(data) ? data : (data.logs ?? []));
-  }, [isLoggedIn]);
-
   useEffect(() => {
     if (!ready || !isLoggedIn) return;
-    fetchLogs();
-  }, [ready, isLoggedIn, fetchLogs]);
+    const controller = new AbortController();
+    loadAdminList<AuditLog>('/api/admin/audit', 'logs', 'Kan activiteitslog niet laden.', controller.signal)
+      .then((result) => {
+        if (result.ok) setLogs(result.data);
+        else setError(result.error);
+      }, () => {});
+    return () => controller.abort();
+  }, [ready, isLoggedIn]);
 
   return (
     <section className={styles.admin}>

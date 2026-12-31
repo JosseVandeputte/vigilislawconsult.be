@@ -12,10 +12,13 @@ export default function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
     const burgerRef = useRef<HTMLButtonElement>(null);
 
-    // Bij een paginawissel het mobiele menu altijd sluiten.
-    useEffect(() => {
+    // Bij een paginawissel het mobiele menu altijd sluiten. Dat gebeurt
+    // tijdens het renderen (geen effect), zodat er geen extra render volgt.
+    const [menuPath, setMenuPath] = useState(pathname);
+    if (menuPath !== pathname) {
+        setMenuPath(pathname);
         setMenuOpen(false);
-    }, [pathname]);
+    }
 
     // Escape sluit het menu en zet de focus terug op de menuknop.
     useEffect(() => {

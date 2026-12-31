@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import styles from '../admin.module.css';
-import { useRequireAdmin } from '../admin-utils';
+import { loadAdminList, type Loaded, useRequireAdmin } from '../admin-utils';
 import { apiUrl } from '@/lib/api-url';
 
 const formatDate = (value: string) => {
@@ -29,43 +29,39 @@ type Reservation = {
   status: 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'CANCELED';
 };
 
+const RESERVATIONS_ERROR = 'Kan reservaties niet laden.';
+
 export default function AdminReservationsPage() {
   const { isLoggedIn, ready } = useRequireAdmin();
   const [reservations, setReservations] = useState<Reservation[]>([]);
   const [statusFilter, setStatusFilter] = useState<'ALL' | Reservation['status']>('PENDING');
-  const [loading, setLoading] = useState(false);
+  // Starts true: the list is loaded as soon as the admin session is confirmed
+  const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const applyReservations = useCallback((result: Loaded<Reservation[]>) => {
+    setLoading(false);
+    if (result.ok) setReservations(result.data);
+    else setError(result.error);
+  }, []);
+
   const fetchReservations = useCallback(async () => {
-    if (!isLoggedIn) return;
     setLoading(true);
     setError(null);
-    try {
-      const response = await fetch(apiUrl('/api/admin/reservations'), {
-        credentials: 'include'
-      });
-      setLoading(false);
-
-      if (!response.ok) {
-        const data = await response.json().catch(() => null);
-        setError(data?.error ?? 'Kan reservaties niet laden.');
-        return;
-      }
-
-      const data = await response.json();
-      setReservations(Array.isArray(data) ? data : (data.reservations ?? []));
-    } catch {
-      setLoading(false);
-      setError('Netwerkfout. Kan reservaties niet laden.');
-    }
-  }, [isLoggedIn]);
+    applyReservations(
+      await loadAdminList<Reservation>('/api/admin/reservations', 'reservations', RESERVATIONS_ERROR)
+    );
+  }, [applyReservations]);
 
   useEffect(() => {
     if (!ready || !isLoggedIn) return;
-    fetchReservations();
-  }, [ready, isLoggedIn, fetchReservations]);
+    const controller = new AbortController();
+    loadAdminList<Reservation>('/api/admin/reservations', 'reservations', RESERVATIONS_ERROR, controller.signal)
+      .then(applyReservations, () => {});
+    return () => controller.abort();
+  }, [ready, isLoggedIn, applyReservations]);
 
   const updateReservationStatus = async (id: string, status: Reservation['status']) => {
     setMessage(null);

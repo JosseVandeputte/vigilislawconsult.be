@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import styles from '../admin.module.css';
-import { useRequireAdmin } from '../admin-utils';
+import { loadAdminList, type Loaded, useRequireAdmin } from '../admin-utils';
 import { apiUrl } from '@/lib/api-url';
 
 const formatDate = (value: string) => {
@@ -10,6 +10,8 @@ const formatDate = (value: string) => {
   if (Number.isNaN(date.getTime())) return value;
   return date.toLocaleDateString('nl-BE');
 };
+
+const SLOTS_ERROR = 'Kan geblokkeerde slots niet laden.';
 
 type BlockedSlot = {
   id: string;
@@ -51,30 +53,22 @@ export default function AdminBlockedSlotsPage() {
     [slots, todayStr]
   );
 
+  const applySlots = useCallback((result: Loaded<BlockedSlot[]>) => {
+    if (result.ok) setSlots(result.data);
+    else setError(result.error);
+  }, []);
+
   const fetchSlots = useCallback(async () => {
-    if (!isLoggedIn) return;
-    try {
-      const response = await fetch(apiUrl('/api/admin/blocked-slots'), {
-        credentials: 'include'
-      });
-
-      if (!response.ok) {
-        const data = await response.json().catch(() => null);
-        setError(data?.error ?? 'Kan geblokkeerde slots niet laden.');
-        return;
-      }
-
-      const data = await response.json();
-      setSlots(Array.isArray(data) ? data : (data.slots ?? []));
-    } catch {
-      setError('Netwerkfout. Kan geblokkeerde slots niet laden.');
-    }
-  }, [isLoggedIn]);
+    applySlots(await loadAdminList<BlockedSlot>('/api/admin/blocked-slots', 'slots', SLOTS_ERROR));
+  }, [applySlots]);
 
   useEffect(() => {
     if (!ready || !isLoggedIn) return;
-    fetchSlots();
-  }, [ready, isLoggedIn, fetchSlots]);
+    const controller = new AbortController();
+    loadAdminList<BlockedSlot>('/api/admin/blocked-slots', 'slots', SLOTS_ERROR, controller.signal)
+      .then(applySlots, () => {});
+    return () => controller.abort();
+  }, [ready, isLoggedIn, applySlots]);
 
   const createSlot = async () => {
     setMessage(null);

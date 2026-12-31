@@ -7,7 +7,7 @@ import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import nlLocale from '@fullcalendar/core/locales/nl';
-import { useRequireAdmin } from '../admin-utils';
+import { loadAdminList, type Loaded, useRequireAdmin } from '../admin-utils';
 import { apiUrl } from '@/lib/api-url';
 
 const formatDate = (value: string) => {
@@ -15,6 +15,11 @@ const formatDate = (value: string) => {
   if (Number.isNaN(date.getTime())) return value;
   return date.toLocaleDateString('nl-BE');
 };
+
+type CalendarView = 'timeGridDay' | 'timeGridWeek' | 'dayGridMonth';
+
+const RESERVATIONS_PATH = '/api/admin/reservations?status=ALL';
+const RESERVATIONS_ERROR = 'Kan reservaties niet laden.';
 
 type Reservation = {
   id: string;
@@ -55,54 +60,47 @@ export default function AdminCalendarPage() {
   const [blockedSlots, setBlockedSlots] = useState<BlockedSlot[]>([]);
   const [selected, setSelected] = useState<Reservation | null>(null);
   const [popoverPosition, setPopoverPosition] = useState<{ x: number; y: number } | null>(null);
-  const [calendarView, setCalendarView] = useState<'timeGridDay' | 'timeGridWeek' | 'dayGridMonth'>('timeGridWeek');
+  // Follows FullCalendar's actual view (datesSet), so the toggles always match it
+  const [calendarView, setCalendarView] = useState<CalendarView>('timeGridWeek');
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const calendarRef = useRef<FullCalendar | null>(null);
 
+  const applyReservations = useCallback((result: Loaded<Reservation[]>) => {
+    if (result.ok) setReservations(result.data);
+    else setError(result.error);
+  }, []);
+
+  // Blocked slots are only shading on the calendar: a failed load stays silent
+  const applyBlockedSlots = useCallback((result: Loaded<BlockedSlot[]>) => {
+    if (result.ok) setBlockedSlots(result.data);
+  }, []);
+
   const fetchReservations = useCallback(async () => {
-    if (!isLoggedIn) return;
-    const response = await fetch(apiUrl('/api/admin/reservations?status=ALL'), {
-      credentials: 'include'
-    });
-
-    if (!response.ok) {
-      const data = await response.json().catch(() => null);
-      setError(data?.error ?? 'Kan reservaties niet laden.');
-      return;
-    }
-
-    const data = await response.json();
-    setReservations(Array.isArray(data) ? data : (data.reservations ?? []));
-  }, [isLoggedIn]);
-
-  const fetchBlockedSlots = useCallback(async () => {
-    if (!isLoggedIn) return;
-    const response = await fetch(apiUrl('/api/admin/blocked-slots'), {
-      credentials: 'include'
-    });
-
-    if (!response.ok) {
-      return;
-    }
-
-    const data = await response.json();
-    setBlockedSlots(Array.isArray(data) ? data : (data.slots ?? []));
-  }, [isLoggedIn]);
+    applyReservations(await loadAdminList<Reservation>(RESERVATIONS_PATH, 'reservations', RESERVATIONS_ERROR));
+  }, [applyReservations]);
 
   useEffect(() => {
     if (!ready || !isLoggedIn) return;
-    fetchReservations();
-    fetchBlockedSlots();
-  }, [ready, isLoggedIn, fetchReservations, fetchBlockedSlots]);
+    const controller = new AbortController();
+    loadAdminList<Reservation>(RESERVATIONS_PATH, 'reservations', RESERVATIONS_ERROR, controller.signal)
+      .then(applyReservations, () => {});
+    loadAdminList<BlockedSlot>('/api/admin/blocked-slots', 'slots', '', controller.signal)
+      .then(applyBlockedSlots, () => {});
+    return () => controller.abort();
+  }, [ready, isLoggedIn, applyReservations, applyBlockedSlots]);
 
   // Een weekoverzicht met zeven kolommen is op een telefoon onleesbaar,
   // dus daar starten we in dagweergave. Daarna bepaalt de gebruiker zelf.
+  // De knoppen volgen via datesSet.
   useEffect(() => {
     if (!window.matchMedia('(max-width: 767px)').matches) return;
-    setCalendarView('timeGridDay');
     calendarRef.current?.getApi().changeView('timeGridDay');
   }, []);
+
+  const changeView = (view: CalendarView) => {
+    calendarRef.current?.getApi().changeView(view);
+  };
 
   const updateReservationStatus = async (id: string, status: Reservation['status']) => {
     setError(null);
@@ -201,30 +199,21 @@ export default function AdminCalendarPage() {
               <button
                 type="button"
                 className={`${styles.dayToggle} ${calendarView === 'timeGridDay' ? styles.activeToggle : ''}`}
-                onClick={() => {
-                  setCalendarView('timeGridDay');
-                  calendarRef.current?.getApi().changeView('timeGridDay');
-                }}
+                onClick={() => changeView('timeGridDay')}
               >
                 Dag
               </button>
               <button
                 type="button"
                 className={calendarView === 'timeGridWeek' ? styles.activeToggle : ''}
-                onClick={() => {
-                  setCalendarView('timeGridWeek');
-                  calendarRef.current?.getApi().changeView('timeGridWeek');
-                }}
+                onClick={() => changeView('timeGridWeek')}
               >
                 Week
               </button>
               <button
                 type="button"
                 className={calendarView === 'dayGridMonth' ? styles.activeToggle : ''}
-                onClick={() => {
-                  setCalendarView('dayGridMonth');
-                  calendarRef.current?.getApi().changeView('dayGridMonth');
-                }}
+                onClick={() => changeView('dayGridMonth')}
               >
                 Maand
               </button>
@@ -234,7 +223,8 @@ export default function AdminCalendarPage() {
           <FullCalendar
             ref={calendarRef}
             plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
-            initialView={calendarView}
+            initialView="timeGridWeek"
+            datesSet={(arg) => setCalendarView(arg.view.type as CalendarView)}
             headerToolbar={{
               left: 'prev,next today',
               center: 'title',

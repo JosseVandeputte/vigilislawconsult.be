@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import styles from '../admin.module.css';
-import { useRequireAdmin } from '../admin-utils';
+import { loadAdminList, type Loaded, useRequireAdmin } from '../admin-utils';
 import { apiUrl } from '@/lib/api-url';
 
 const formatDate = (value: string) => {
@@ -10,6 +10,8 @@ const formatDate = (value: string) => {
   if (Number.isNaN(date.getTime())) return value;
   return date.toLocaleDateString('nl-BE');
 };
+
+const TOKENS_ERROR = 'Kan tokens niet laden.';
 
 // A shown token is hidden again after this long
 const REVEAL_TIMEOUT_MS = 60_000;
@@ -55,30 +57,22 @@ export default function AdminTokensPage() {
     if (hideTimer.current) clearTimeout(hideTimer.current);
   }, []);
 
+  const applyTokens = useCallback((result: Loaded<Token[]>) => {
+    if (result.ok) setTokens(result.data);
+    else setError(result.error);
+  }, []);
+
   const fetchTokens = useCallback(async () => {
-    if (!isLoggedIn) return;
-    try {
-      const response = await fetch(apiUrl('/api/admin/tokens'), {
-        credentials: 'include'
-      });
-
-      if (!response.ok) {
-        const data = await response.json().catch(() => null);
-        setError(data?.error ?? 'Kan tokens niet laden.');
-        return;
-      }
-
-      const data = await response.json();
-      setTokens(Array.isArray(data) ? data : (data.tokens ?? []));
-    } catch {
-      setError('Netwerkfout. Kan tokens niet laden.');
-    }
-  }, [isLoggedIn]);
+    applyTokens(await loadAdminList<Token>('/api/admin/tokens', 'tokens', TOKENS_ERROR));
+  }, [applyTokens]);
 
   useEffect(() => {
     if (!ready || !isLoggedIn) return;
-    fetchTokens();
-  }, [ready, isLoggedIn, fetchTokens]);
+    const controller = new AbortController();
+    loadAdminList<Token>('/api/admin/tokens', 'tokens', TOKENS_ERROR, controller.signal)
+      .then(applyTokens, () => {});
+    return () => controller.abort();
+  }, [ready, isLoggedIn, applyTokens]);
 
   const createToken = async () => {
     if (!tokenName.trim()) {
