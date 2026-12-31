@@ -1,9 +1,9 @@
 Options -MultiViews -Indexes
 RewriteEngine On
 
-# Always redirect to HTTPS (must come before the other rules)
-RewriteCond %{HTTPS} off
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# No HTTP -> HTTPS rule here: the host's proxy already redirects http://, and
+# terminates TLS itself, so Apache sees every request as HTTP. A rule on
+# %{HTTPS} would redirect https:// to itself in an endless loop.
 
 # Serve extensionless routes from exported .html files (e.g. /admin/login -> /admin/login.html)
 RewriteCond %{REQUEST_FILENAME} !-f
