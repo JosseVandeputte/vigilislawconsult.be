@@ -1,9 +1,9 @@
 Options -MultiViews -Indexes
 RewriteEngine On
 
-# Always redirect to HTTPS (must come before the other rules)
-RewriteCond %{HTTPS} off
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# No HTTP -> HTTPS rule here: the host's proxy already redirects http://, and
+# terminates TLS itself, so Apache sees every request as HTTP. A rule on
+# %{HTTPS} would redirect https:// to itself in an endless loop.
 
 # Serve extensionless routes from exported .html files (e.g. /admin/login -> /admin/login.html)
 RewriteCond %{REQUEST_FILENAME} !-f
@@ -25,6 +25,11 @@ ErrorDocument 404 /404.html
   Header always set X-Frame-Options "DENY"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Test domain (2025newsite.*): keep it out of search engines. Has no effect on the real domain.
+  <IfModule mod_setenvif.c>
+    SetEnvIfNoCase Host "^2025newsite\." VLC_TEST_SITE
+    Header always set X-Robots-Tag "noindex, nofollow" env=VLC_TEST_SITE
+  </IfModule>
   # Test mode: only reports violations in the browser console, blocks nothing.
   # Once booking, login and admin work without CSP warnings, rename to Content-Security-Policy.
   # 'unsafe-inline' is required: the Next.js static export uses inline scripts.

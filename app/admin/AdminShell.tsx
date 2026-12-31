@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import styles from './admin-layout.module.css';
 import { apiUrl } from '@/lib/api-url';
@@ -64,15 +64,19 @@ const navItems = [
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [navOpen, setNavOpen] = useState(false);
   const burgerRef = useRef<HTMLButtonElement>(null);
 
   const isLoginPage = pathname === '/admin/login' || pathname === '/admin';
 
-  // Bij een paginawissel het uitschuifmenu sluiten.
-  useEffect(() => {
+  // Bij een paginawissel het uitschuifmenu sluiten. Dat gebeurt tijdens het
+  // renderen (geen effect), zodat er geen extra render volgt.
+  const [navPath, setNavPath] = useState(pathname);
+  if (navPath !== pathname) {
+    setNavPath(pathname);
     setNavOpen(false);
-  }, [pathname]);
+  }
 
   // Achtergrond niet laten meescrollen zolang het menu openstaat, en
   // Escape sluit het menu en zet de focus terug op de menuknop.
@@ -104,7 +108,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       method: 'POST',
       credentials: 'include',
     });
-    window.location.href = '/admin/login';
+    router.replace('/admin/login');
   };
 
   return (
